@@ -1,15 +1,19 @@
 import React, {useState} from 'react'
+import { addToCart, removeFromCart } from '../redux/slice/cartSlice';
+import { useDispatch } from 'react-redux';
 
-
-function Counter({ showCountCallback }) {
+function Counter({ pizza, showCountCallback }) {
 
     const [count, setCount] = useState(1);
+    const dispatch = useDispatch();
 
     function Increment() {
-        setCount(count + 1); // 
+        setCount(count + 1);
+        dispatch(addToCart(pizza));
     }
     function Decrement() {
-        if(count == 1) {
+        if(count === 1) {
+            dispatch(removeFromCart(pizza.id));
             showCountCallback();
             return;
         }
