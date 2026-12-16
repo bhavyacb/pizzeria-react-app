@@ -1,12 +1,14 @@
 import React,{useState} from 'react'
 import Counter from './Counter';
+import { addToCart } from '../redux/slice/cartSlice';
+import { useDispatch } from 'react-redux';
 
-
-function MenuItem({image, name, price}) {
+function MenuItem({image, name, price, pizza}) {
   const [showCounter, setShowCounter] = useState(false);
-
+  const dispatch = useDispatch();
 
   function OnAddButtonClick() {
+    dispatch(addToCart(pizza));
     setShowCounter(true);
   }
 
@@ -20,7 +22,7 @@ function MenuItem({image, name, price}) {
           <h1> {name} </h1>
           <p> $ {price} </p>  
           {
-            showCounter ? <Counter showCountCallback={HandleSetShowCounter}/> : <button onClick = {OnAddButtonClick}>Add</button>
+            showCounter ? <Counter pizza={pizza} showCountCallback={HandleSetShowCounter}/> : <button onClick = {OnAddButtonClick}>Add</button>
           }   
     </div>
   );
